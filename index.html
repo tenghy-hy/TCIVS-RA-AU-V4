@@ -94,7 +94,7 @@ body{min-height:100vh;}
 @media (max-width:820px){ .flap-list{grid-template-columns:repeat(1,1fr);} }
 
 
-/* 即時廠商錄取名單（總覽看板）：一間公司一列，公司名稱固定一行（深色底白字），名單在右邊 */
+/* 有意願錄取名單（總覽看板）：一間公司一列，公司名稱固定一行（深色底白字），名單在右邊 */
 .ov-admit-list{display:grid;grid-template-columns:fit-content(300px) minmax(0,1fr);gap:6px 0;align-items:stretch;}
 .ov-admit-row{display:contents;}
 .ov-admit-company{display:flex;align-items:center;max-width:300px;min-height:50px;padding:8px 16px;background:#fff;color:#000;
@@ -343,7 +343,7 @@ body.tv-active #tvWall{display:flex;}
 .tv-title-ctl #tvTitleSizeVal{font-family:var(--mono);color:var(--accent);min-width:40px;}
 .tv-mini-btn{border:1px solid var(--line);background:#fff;color:var(--text-dim);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;cursor:pointer;}
 
-/* 投影模式：一間公司一列，三個區域（面試進行中／等候中／即時錄取）同列並排，一眼看完 */
+/* 投影模式：一間公司一列，三個區域（面試進行中／等候中／有意願錄取）同列並排，一眼看完 */
 .tv-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
 .tv-board-wrap{flex:1 1 auto;min-height:0;container-type:size;}
 .tv-board{--cols:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.6fr);
@@ -436,7 +436,7 @@ body.tv-active #tvWall{display:flex;}
   .tv-gear,.tv-ctl-panel{display:none !important;}   /* 手機上不提供這些調整 */
 }
 
-/* ===== 即時錄取回報單列印 ===== */
+/* ===== 有意願錄取回報單列印 ===== */
 .np-controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin-bottom:10px;}
 .np-controls label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--text-dim);}
 .np-controls label.np-check{flex-direction:row;align-items:center;gap:6px;color:var(--text);padding-bottom:8px;}
@@ -461,7 +461,7 @@ body.tv-active #tvWall{display:flex;}
 .rp-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5pt;}
 .rp-table th,.rp-table td{border:1.6px solid #000;padding:1.5mm 2mm;vertical-align:middle;word-break:break-all;}
 .rp-table th{background:#EEF0F4;font-weight:800;text-align:center;font-size:10pt;}
-.rp-table td{height:23mm;}
+.rp-table td{height:12.5mm;}
 .rp-table thead{display:table-header-group;}
 .rp-table tbody{break-inside:avoid;page-break-inside:avoid;}
 .rp-table tr{break-inside:avoid;page-break-inside:avoid;}
@@ -471,6 +471,26 @@ body.tv-active #tvWall{display:flex;}
 .rp-web,.rp-intent{font-weight:700;line-height:1.5;}
 .rp-web .rp-small{font-size:8.5pt;font-weight:600;color:#374151;margin-top:1mm;}
 .rp-web .rp-wline{border-bottom:1px solid #000;height:5mm;}
+/* 回報單版面：整張固定為一頁 A4，格子數多時自動縮小列高與字級（一次最多 4 位 × 4 次 = 16 列也能單面印完） */
+.rp-form{display:flex;flex-direction:column;}
+.rp-tablewrap{flex:1 1 auto;min-height:0;}
+.rp-tablewrap .rp-table{height:100%;}
+.np-preview .rp-form{height:297mm;}
+@media print{ body.printing-reports .rp-form{height:272mm;overflow:hidden;} }
+.rp-compact .rp-title{font-size:18pt;}
+.rp-compact .rp-event{margin:0 0 2mm;}
+.rp-compact .rp-notice{font-size:8pt;line-height:1.35;padding:1.4mm 3mm;margin-bottom:2mm;}
+.rp-compact .rp-notice b{font-size:8.5pt;}
+.rp-compact .rp-head{margin-bottom:2mm;}
+.rp-compact .rp-table{font-size:9.5pt;}
+.rp-compact .rp-table th{font-size:9pt;padding:1mm;}
+.rp-compact .rp-table td{padding:.8mm 1.5mm;height:11mm;}
+.rp-compact .rp-name{font-size:11pt;}
+.rp-compact .rp-web,.rp-compact .rp-intent{font-size:9pt;line-height:1.3;}
+.rp-compact .rp-web .rp-small{font-size:7.5pt;margin-top:0;}
+.rp-compact .rp-web .rp-wline{height:3mm;}
+.rp-compact .rp-small{font-size:7.5pt;margin-top:0;}
+
 #noticePrintRoot{display:none;}
 @media print{
   @page{size:A4;margin:12mm;}
@@ -565,7 +585,7 @@ button,.tab,.btn,.co-opt,.co-confirm,.settings-hub-card,.auto-fill-row{touch-act
     </div>
     <div class="board-head"><h2>學生即時狀態</h2></div>
     <div class="flap-list" id="overviewList"></div>
-    <div class="board-head" style="margin-top:20px;"><h2>即時廠商錄取名單</h2></div>
+    <div class="board-head" style="margin-top:20px;"><h2>有意願錄取名單</h2></div>
     <div class="ov-admit-list" id="overviewPendingAdmitList"></div>
   </div>
 
@@ -631,7 +651,7 @@ button,.tab,.btn,.co-opt,.co-confirm,.settings-hub-card,.auto-fill-row{touch-act
     <div class="hint" style="margin-bottom:18px;">請選擇要進入的功能頁面。</div>
     <div class="settings-hub-grid">
       <button class="settings-hub-card" data-goto="pendingAdmit">
-        <div class="settings-hub-title">即時廠商錄取名單</div>
+        <div class="settings-hub-title">有意願錄取名單</div>
         <div class="settings-hub-desc">廠商面試完學生後，登記初步要錄取的即時名單。</div>
       </button>
       <button class="settings-hub-card" data-goto="admitted">
@@ -639,8 +659,8 @@ button,.tab,.btn,.co-opt,.co-confirm,.settings-hub-card,.auto-fill-row{touch-act
         <div class="settings-hub-desc">登記每位學生最終確定的唯一媒合結果。</div>
       </button>
       <button class="settings-hub-card" data-goto="reportPrint">
-        <div class="settings-hub-title">即時錄取回報單列印</div>
-        <div class="settings-hub-desc">依公司產生「即時錄取回報單」紙本：公司代表簽名、回報時間、網頁登錄與學生媒合意願。</div>
+        <div class="settings-hub-title">有意願錄取回報單列印</div>
+        <div class="settings-hub-desc">依公司產生「有意願錄取回報單」紙本：公司代表簽名、回報時間、網頁登錄與學生媒合意願。</div>
       </button>
       <button class="settings-hub-card" data-goto="setup">
         <div class="settings-hub-title">名單設定</div>
@@ -649,7 +669,7 @@ button,.tab,.btn,.co-opt,.co-confirm,.settings-hub-card,.auto-fill-row{touch-act
     </div>
   </div>
 
-  <!-- PENDING ADMIT (即時廠商錄取名單) -->
+  <!-- PENDING ADMIT (有意願錄取名單) -->
   <div class="panel" id="panel-pendingAdmit">
     <button class="settings-back-btn" data-goto="settingsHub">← 返回設定選單</button>
     <div class="company-select">
@@ -657,7 +677,7 @@ button,.tab,.btn,.co-opt,.co-confirm,.settings-hub-card,.auto-fill-row{touch-act
       <select id="pendingAdmitCompanySelect"></select>
     </div>
     <div class="hint" style="margin-bottom:16px;">此名單是廠商面試完學生後，即時登記「初步要錄取」的名單。同一位學生可以同時被多間公司登記，不會因為某公司先登記就無法被其他公司登記；登記結果會即時顯示在「總覽看板」。等最終確定媒合結果後，請至「媒合成功名單」登記唯一的媒合結果，屆時該學生就會從這份名單移除，也無法再被其他公司面試或登記。</div>
-    <div class="board-head"><h2 id="pendingAdmitHeading">學生名單（登記本公司即時錄取）</h2></div>
+    <div class="board-head"><h2 id="pendingAdmitHeading">學生名單（登記本公司有意願錄取）</h2></div>
     <div class="roster" id="pendingAdmitRoster"></div>
   </div>
 
@@ -681,11 +701,11 @@ button,.tab,.btn,.co-opt,.co-confirm,.settings-hub-card,.auto-fill-row{touch-act
     <div class="flap-list" id="matchOverviewList"></div>
   </div>
 
-  <!-- REPORT PRINT (即時錄取回報單列印) -->
+  <!-- REPORT PRINT (有意願錄取回報單列印) -->
   <div class="panel" id="panel-reportPrint">
     <button class="settings-back-btn" data-goto="settingsHub">← 返回設定選單</button>
-    <div class="board-head"><h2>即時錄取回報單列印</h2></div>
-    <div class="hint" style="margin-bottom:12px;">每間公司一張回報單，用來記錄「公司回報即時錄取 → 網頁登錄 → 學生媒合意願」。表格依「第 1、2、3…次回報」分組，每次可填數位學生；公司名稱會自動帶入。選好公司與版面後按「列印」，在列印視窗選印表機（或存成 PDF）。</div>
+    <div class="board-head"><h2>有意願錄取回報單列印</h2></div>
+    <div class="hint" style="margin-bottom:12px;">每間公司一張回報單，用來記錄「公司回報有意願錄取 → 網頁登錄 → 學生媒合意願」。表格依「第 1、2、3…次回報」分組，每次最多填「公司錄取人數」位學生，最多 4 位（例如錄取 2 位，每次回報 2 格；錄取 3 位，每次回報 3 格；未設定錄取人數的公司，依下方「每次回報可填」）；每次回報的欄位內有「缺額」，供回報時填寫目前缺額（第 1 次已預先帶入錄取人數）；公司名稱會自動帶入。選好公司與版面後按「列印」，在列印視窗選印表機（或存成 PDF）。</div>
     <div class="np-controls">
       <label>回報次數
         <select id="rpBatches">
@@ -703,7 +723,7 @@ button,.tab,.btn,.co-opt,.co-confirm,.settings-hub-card,.auto-fill-row{touch-act
     </div>
     <div class="np-controls">
       <label style="flex:1 1 260px;">標題第一行（大字）
-        <input type="text" id="rpTitle1" placeholder="即時錄取回報單">
+        <input type="text" id="rpTitle1" placeholder="有意願錄取回報單">
       </label>
       <label style="flex:1 1 260px;">標題第二行（小字，可留空）
         <input type="text" id="rpTitle2" placeholder="例如活動名稱">
@@ -759,7 +779,7 @@ button,.tab,.btn,.co-opt,.co-confirm,.settings-hub-card,.auto-fill-row{touch-act
     </div>
     <div class="setup-block">
       <h3>投影模式字體設定</h3>
-      <div class="hint">分開調整投影模式中「公司名稱」與「學生座號＋姓名」的字體大小，會套用到面試進行中、等候中、即時廠商錄取名單等所有卡片，讓卡片大小與字體維持一致。</div>
+      <div class="hint">分開調整投影模式中「公司名稱」與「學生座號＋姓名」的字體大小，會套用到面試進行中、等候中、有意願錄取名單等所有卡片，讓卡片大小與字體維持一致。</div>
       <div class="title-setup-row">
         <label>公司名稱</label>
         <div class="title-size-control">
@@ -784,7 +804,7 @@ button,.tab,.btn,.co-opt,.co-confirm,.settings-hub-card,.auto-fill-row{touch-act
           <span id="tvMarqueeSpeedValue" class="title-size-value">50px</span>
         </div>
       </div>
-      <div class="hint">跑馬燈（等候中、即時錄取放不下時橫向捲動）的速度。每一列都用同樣的速度，數字越大越快。</div>
+      <div class="hint">跑馬燈（等候中、有意願錄取放不下時橫向捲動）的速度。每一列都用同樣的速度，數字越大越快。</div>
       <div class="title-setup-row">
         <label>語音延遲播報</label>
         <div class="title-size-control">
@@ -846,7 +866,7 @@ button,.tab,.btn,.co-opt,.co-confirm,.settings-hub-card,.auto-fill-row{touch-act
     </div>
     <div class="setup-block">
       <h3>公司錄取人數上限</h3>
-      <div class="hint">設定每間公司最多錄取幾位學生（空白＝不限）。這個人數會自動印在「即時錄取回報單」的「公司錄取人數」，在「媒合成功名單」登記超過上限時也會跳出提醒（可選擇仍要登記）。</div>
+      <div class="hint">設定每間公司最多錄取幾位學生（空白＝不限）。這個人數會自動印在「有意願錄取回報單」的「公司錄取人數」，在「媒合成功名單」登記超過上限時也會跳出提醒（可選擇仍要登記）。</div>
       <div class="row-inline" style="margin:8px 0;">
         <input type="number" id="quotaAllInput" min="1" max="99" placeholder="人數" style="max-width:110px;">
         <button class="btn btn-remove" id="quotaFillBtn">填入全部公司</button>
@@ -964,7 +984,7 @@ const DEFAULT_TV_MARQUEE_SPEED = 50;   // 跑馬燈速度（每秒移動的像�
 let state = { companies: [], students: [] };
 let prevRenderSnapshot = '';
 let myCompanyId = null;      // 目前「公司操作台」登入的公司（未登入為 null）
-let adminCompanyId = null;   // 「即時廠商錄取名單」管理頁選擇的公司
+let adminCompanyId = null;   // 「有意願錄取名單」管理頁選擇的公司
 
 function uid(prefix){ return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 
@@ -1243,7 +1263,7 @@ function renderSetup(){
 function renderPendingAdmit(){
   const heading = document.getElementById('pendingAdmitHeading');
   const me = state.companies.find(c=>c.id===adminCompanyId);
-  heading.textContent = me ? `${me.name} · 學生名單（登記本公司即時錄取）` : '學生名單（尚未選擇公司）';
+  heading.textContent = me ? `${me.name} · 學生名單（登記本公司有意願錄取）` : '學生名單（尚未選擇公司）';
 
   const roster = document.getElementById('pendingAdmitRoster');
   if(state.students.length===0){
@@ -1266,12 +1286,12 @@ function renderPendingAdmit(){
         statusCls = mine ? 'st-waiting' : 'st-free';
         statusLabel = mine ? '本公司已登記' : '尚未登記';
         const parts = [];
-        if(mine) parts.push('本公司已登記即時錄取');
+        if(mine) parts.push('本公司已登記有意願錄取');
         if(otherCount>0) parts.push(`另有 ${otherCount} 間公司登記`);
         note = parts.length ? parts.join('・') : '目前尚無公司登記';
         actions = mine
           ? `<button class="btn btn-remove" data-action="premove" data-id="${s.id}">取消本公司登記</button>`
-          : `<button class="btn btn-hire" data-action="padd" data-id="${s.id}">登記即時錄取</button>`;
+          : `<button class="btn btn-hire" data-action="padd" data-id="${s.id}">登記有意願錄取</button>`;
       }
 
       return `<div class="roster-row">
@@ -1362,7 +1382,7 @@ function renderAdmitted(){
     hint.textContent = '請先到「名單設定」新增學生與公司，才能在此登記媒合成功。';
   } else {
     addBtn.disabled = false;
-    hint.textContent = '直接選擇學生與媒合成功的公司即可登記，若學生已在名單中會更新為最新媒合結果。可先參考「即時廠商錄取名單」了解各公司初步錄取意願。登記後，該學生會從即時廠商錄取名單移除，也無法再被其他公司面試或登記。';
+    hint.textContent = '直接選擇學生與媒合成功的公司即可登記，若學生已在名單中會更新為最新媒合結果。可先參考「有意願錄取名單」了解各公司初步錄取意願。登記後，該學生會從有意願錄取名單移除，也無法再被其他公司面試或登記。';
     studentSel.innerHTML = state.students.map(s=>{
       const tag = s.state==='hired' ? `（目前媒合成功於 ${companyName(s.companyId)}）` : '';
       return `<option value="${s.id}">${getStudentNumber(s)} ${escapeHtml(s.name)}${tag}</option>`;
@@ -1620,7 +1640,7 @@ function renderTV(){
           `<span class="tv-b-item">${studentHtml(s, `<span class="tv-b-rank">${i+1}</span>`)}</span>`).join('')}</div></div>`
       : `<span class="tv-b-student tv-b-empty">—</span>`;
 
-    // 即時廠商錄取（媒合成功者排最前面並加上標籤）
+    // 有意願錄取（媒合成功者排最前面並加上標籤）
     const admits = state.students.filter(s=>s.pendingAdmits && s.pendingAdmits[c.id]!=null)
       .sort((a,b)=>{
         const ma = a.state==='hired' && a.companyId===c.id ? 0 : 1;
@@ -1638,7 +1658,7 @@ function renderTV(){
       <div class="tv-b-cell tv-b-company-cell"><span class="tv-b-company">${escapeHtml(c.name)}</span></div>
       ${intCell}
       <div class="tv-b-cell tv-b-wait" data-label="🟡 等候中">${waitInner}</div>
-      <div class="tv-b-cell tv-b-admit" data-label="🟣 即時錄取">${admitInner}</div>
+      <div class="tv-b-cell tv-b-admit" data-label="🟣 有意願錄取">${admitInner}</div>
     </div>`;
   }).join('');
 
@@ -1646,7 +1666,7 @@ function renderTV(){
       <div class="tv-b-hcell h-company">公司</div>
       <div class="tv-b-hcell h-int">🟢 面試進行中</div>
       <div class="tv-b-hcell h-wait">🟡 等候中</div>
-      <div class="tv-b-hcell h-admit">🟣 即時錄取</div>
+      <div class="tv-b-hcell h-admit">🟣 有意願錄取</div>
     </div>${rowsHtml}`;
   const speed = state.tvMarqueeSpeed || DEFAULT_TV_MARQUEE_SPEED;
   const cacheKey = html + '|' + speed + '|' + pageSize;
@@ -2151,7 +2171,7 @@ document.getElementById('studentChips').addEventListener('click', async (e)=>{
 // password protection
 const PROTECTED_TABS = ['settingsHub'];
 const HUB_CHILD_TABS = ['pendingAdmit', 'admitted', 'setup', 'reportPrint'];
-const TAB_LABELS = {settingsHub:'設定', pendingAdmit:'即時廠商錄取名單', admitted:'媒合成功名單', setup:'名單設定', reportPrint:'即時錄取回報單列印', tv:'投影模式'};
+const TAB_LABELS = {settingsHub:'設定', pendingAdmit:'有意願錄取名單', admitted:'媒合成功名單', setup:'名單設定', reportPrint:'有意願錄取回報單列印', tv:'投影模式'};
 const PASSWORD = '70807081';
 let unlocked = {};
 let pendingTab = null;
@@ -2769,14 +2789,15 @@ document.getElementById('quotaFillBtn').addEventListener('click', ()=>{
 });
 document.getElementById('quotaSaveBtn').addEventListener('click', saveQuotas);
 
-// ===== 即時錄取回報單列印（每間公司一張） =====
+// ===== 有意願錄取回報單列印（每間公司一張） =====
 const rpExcluded = new Set();   // 使用者取消勾選的公司 id
-const RP_DEFAULT_TITLE1 = '即時錄取回報單';
+const RP_DEFAULT_TITLE1 = '有意願錄取回報單';
 const RP_DEFAULT_NOTE = [
   '※ 提醒各公司面試代表：',
-  '1. 本回報單僅供公司回報「有意錄取」的學生名單，填寫本回報單並不代表該生已媒合成功。',
+  '1. 本回報單僅供公司回報「有意願錄取」的學生名單，填寫本回報單並不代表該生已媒合成功。',
   '2. 學生可能同時獲得多間公司的錄取意願，是否媒合成功，須視學生本人的媒合意願，以及是否已重複錄取其他公司而定。',
-  '3. 最終媒合結果，以第一階段綠單或第二階段紅單為準。'
+  '3. 最終媒合結果，以第一階段綠單或第二階段紅單為準。',
+  '4. 一張回報單可分多次回報；每次最多填公司錄取人數的位數（最多 4 位），再次回報時請依該次的「缺額」填寫。'
 ].join('\n');
 function rpLoadTitles(force){
   const t1 = document.getElementById('rpTitle1'), t2 = document.getElementById('rpTitle2');
@@ -2784,6 +2805,7 @@ function rpLoadTitles(force){
   t1.dataset.init = '1';
   let a = null, b = null;
   try{ a = force ? null : localStorage.getItem('rp-title1'); b = force ? null : localStorage.getItem('rp-title2'); }catch(e){}
+  if(a === '即時錄取回報單') a = null;   // 舊版預設標題，改用新版
   t1.value = a === null ? RP_DEFAULT_TITLE1 : a;
   t2.value = b === null ? (state.titleLine1 || '') : b;   // 第二行預設帶入活動標題
   rpLoadNote(false);
@@ -2807,16 +2829,18 @@ function rpAdmitsOf(c){
 
 function rpFormHtml(c, opts){
   const admits = opts.prefill ? rpAdmitsOf(c) : [];
-  const batches = Math.max(opts.batches, opts.prefill ? Math.ceil(admits.length / opts.rows) : 0);
+  // 每次回報的格子數 = 公司錄取人數，最多 4 位（例如錄取 2 位 → 每次 2 格；錄取 3 位 → 每次 3 格）；一張回報單會分多次回報，每次回報的「缺額」由回報時填寫
+  const rowsN = (c.maxHires != null && c.maxHires > 0) ? Math.min(c.maxHires, 4) : opts.rows;
+  const batches = Math.max(opts.batches, opts.prefill ? Math.ceil(admits.length / rowsN) : 0);
   // 公司錄取人數：有設定上限就印上限；否則在「預先帶入」時印目前登記人數；其餘留白手寫
   const count = c.maxHires != null ? `${c.maxHires}` : (opts.prefill ? `${admits.length}` : '');
   let body = '';
   for(let b=0; b<batches; b++){
     let rowsHtml = '';
-    for(let r=0; r<opts.rows; r++){
-      const a = admits[b*opts.rows + r];
+    for(let r=0; r<rowsN; r++){
+      const a = admits[b*rowsN + r];
       rowsHtml += `<tr>
-        ${r===0 ? `<td class="rp-batch" rowspan="${opts.rows}">第 ${b+1} 次<br>回報</td>` : ''}
+        ${r===0 ? `<td class="rp-batch" rowspan="${rowsN}">第 ${b+1} 次<br>回報<div class="rp-small" style="margin-top:3mm;">缺額 ${b===0 && c.maxHires != null ? c.maxHires : '　'} 人</div></td>` : ''}
         <td class="rp-name">${a ? `<span style="font-family:var(--mono);font-size:.8em;margin-right:1.5mm;">${a.num}</span>${escapeHtml(a.st.name)}` : ''}</td>
         <td></td>
         <td class="rp-hint">　　時　　分</td>
@@ -2826,7 +2850,8 @@ function rpFormHtml(c, opts){
     }
     body += `<tbody>${rowsHtml}</tbody>`;
   }
-  return `<div class="rp-form">
+  const compact = (rowsN * batches) > 9;
+  return `<div class="rp-form${compact ? ' rp-compact' : ''}">
     <div class="rp-title">${escapeHtml(opts.title1)}</div>
     ${opts.title2 ? `<div class="rp-event">${escapeHtml(opts.title2)}</div>` : '<div style="height:4mm"></div>'}
     ${opts.note ? `<div class="rp-notice">${opts.note.split('\n').filter(l=>l.trim()).map((l,i)=> i===0 ? `<b>${escapeHtml(l)}</b>` : `<p>${escapeHtml(l)}</p>`).join('')}</div>` : ''}
@@ -2834,11 +2859,11 @@ function rpFormHtml(c, opts){
       <div class="rp-field rp-company">公司名稱：<span class="rp-fill">${escapeHtml(c.name)}</span></div>
       <div class="rp-field rp-count">公司錄取人數：<span class="rp-fill" style="text-align:center;">${count}</span>人</div>
     </div>
-    <table class="rp-table">
+    <div class="rp-tablewrap"><table class="rp-table">
       <colgroup><col style="width:12%"><col style="width:20%"><col style="width:21%"><col style="width:13%"><col style="width:19%"><col style="width:15%"></colgroup>
-      <thead><tr><th></th><th>即時錄取<br>學生姓名</th><th>公司代表簽名</th><th>回報時間</th><th>網頁</th><th>學生<br>媒合意願</th></tr></thead>
+      <thead><tr><th></th><th>有意願錄取<br>學生姓名</th><th>公司代表簽名</th><th>回報時間</th><th>網頁</th><th>學生<br>媒合意願</th></tr></thead>
       ${body}
-    </table>
+    </table></div>
   </div>`;
 }
 
